@@ -349,6 +349,7 @@ em { font-style: italic; }
 .link-quiet:hover,
 .link-quiet:focus-visible { color: var(--ink); }
 .link-sep { color: var(--line-strong); }
+@media (max-width: 480px) { .app .links .link-sep { display: none; } }
 
 .panel {
   margin-top: 26px;
