@@ -850,3 +850,63 @@ details.group > .items { margin: 0; }
   .row .deck { margin-top: 8px; }
   .row .fine { margin-top: 12px; }
 }
+
+/* ===== Solokit Lab hub — 2026-12-29 v3.2 conversion & trust UX patch (compare table · 390px readability · before-you-buy) ===== */
+
+/* A. Free <-> paid comparison table: scrolls inside its own box on narrow screens, first column stays put */
+.compare { margin-top: clamp(24px, 4vw, 36px); }
+.compare-title { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.3; letter-spacing: -0.015em; }
+.compare-deck { margin: 8px 0 0; max-width: 66ch; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+.compare-scroll { margin-top: 14px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; background: var(--paper); border: 1px solid var(--line-strong); }
+.compare-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compare-table { width: 100%; min-width: 680px; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 13.5px; line-height: 1.5; }
+.compare-table caption { padding: 10px 14px; text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.compare-table th, .compare-table td { padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.compare-table thead th { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: var(--paper-2); border-bottom: 1px solid var(--line-strong); }
+.compare-table thead th:first-child { width: 22%; }
+.compare-table tbody th { font-size: 12.5px; font-weight: 650; color: var(--ink); background: var(--paper); }
+.compare-table td { color: var(--ink-soft); }
+.compare-table td:nth-of-type(1) { background: #f7f7f3; }
+.compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td { border-bottom: 0; }
+.compare-table thead th:first-child, .compare-table tbody th { position: sticky; left: 0; z-index: 1; }
+.compare-table thead th:first-child { z-index: 2; }
+.compare-hint { display: none; margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.compare-foot { margin: 6px 0 0; font-size: 14px; }
+.compare-foot a { display: inline-block; padding: 6px 0; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* B. Before-you-buy trust block */
+.trust { margin-top: clamp(26px, 4vw, 40px); padding: clamp(16px, 2.6vw, 24px); border: 1px solid var(--line-strong); border-left: 2px solid var(--ink); background: var(--paper); }
+.trust-title { margin: 0; font-size: clamp(1.04rem, 2vw, 1.18rem); line-height: 1.3; letter-spacing: -0.01em; }
+.trust-list { margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.trust-list > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.trust-list dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.trust-list dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.58; color: var(--ink-soft); }
+.trust-foot { margin: 14px 0 0; padding-top: 6px; border-top: 1px solid var(--line-strong); font-size: 13.5px; color: var(--muted); }
+.trust-foot a { display: inline-block; padding: 6px 0; color: var(--ink); font-weight: 600; }
+.trust-link { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.trust-link a { display: inline-block; padding: 12px 0; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* C-1. Touch targets: standalone list links to >= 44px */
+.items h3 .item-link { padding: 11px 0; }
+.jump a { min-height: 44px; }
+.foot-nav a { padding: 11px 0; }
+.hero-paid-note a, .ko-report-foot a { padding: 6px 0; }
+
+@media (max-width: 780px) {
+  .compare-hint { display: block; }
+  .trust-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  /* C-2. 390px readability: purchase-fact text at >= 12.5px; compare + trust spacing */
+  .item-meta { font-size: 12.5px; letter-spacing: .03em; }
+  .item-note { font-size: 12.5px; }
+  .rung-meta { font-size: 12.5px; line-height: 1.5; }
+  .rung-points li { font-size: 13.5px; }
+  .group-meta { font-size: 12.5px; }
+  .hero-paid-ko { font-size: 13px; }
+  .compare-table { font-size: 13px; }
+  .compare-table th, .compare-table td { padding: 10px 12px; }
+  .trust { padding: 14px 13px; }
+  .trust-list dd { font-size: 14px; }
+}
